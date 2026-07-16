@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lo siento ⚽</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url("https://images.unsplash.com/photo-1508098682722-e99c643e7485?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+background-position:center;
+
+color:white;
+
+}
+
+#ball{
+
+font-size:120px;
+cursor:pointer;
+transition:.4s;
+
+animation:bounce 2s infinite;
+
+}
+
+#ball:hover{
+
+transform:scale(1.1);
+
+}
+
+@keyframes bounce{
+
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+
+}
+
+.card{
+
+display:none;
+
+width:420px;
+
+background:white;
+
+color:#222;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+}
+
+button{
+
+padding:12px 25px;
+
+border:none;
+
+border-radius:40px;
+
+cursor:pointer;
+
+margin:10px;
+
+font-size:16px;
+
+}
+
+.yes{
+
+background:#2ecc71;
+
+color:white;
+
+}
+
+.no{
+
+background:#ddd;
+
+}
+
+#goal{
+
+display:none;
+
+font-size:90px;
+
+animation:goal .7s infinite alternate;
+
+}
+
+@keyframes goal{
+
+from{
+
+transform:scale(1);
+
+}
+
+to{
+
+transform:scale(1.15);
+
+}
+
+}
+
+#score{
+
+display:none;
+
+text-align:center;
+
+}
+
+.scoreboard{
+
+margin-top:20px;
+
+background:rgba(0,0,0,.65);
+
+padding:25px;
+
+border-radius:20px;
+
+}
+
+.score{
+
+font-size:60px;
+
+margin:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="ball">
+⚽
+</div>
+
+<div id="card" class="card">
+
+<h1>Lo siento... ❤️</h1>
+
+<br>
+
+<p>
+
+Ok, sí...
+
+apoyé al equipo equivocado. 😔⚽
+
+</p>
+
+<br>
+
+<p>
+
+Pero vine en son de paz con un ramito. 🌸
+
+</p>
+
+<br>
+
+<p>
+
+¿Ya no estás enojado conmigo?
+
+🥺❤️
+
+</p>
+
+<br>
+
+<button class="yes" onclick="yes()">
+
+Sí ❤️
+
+</button>
+
+<button class="no" onclick="nope()">
+
+Todavía no 😤
+
+</button>
+
+</div>
+
+<div id="goal">
+
+GOOOOOOL!! ⚽🥅
+
+</div>
+
+<div id="score">
+
+<div class="scoreboard">
+
+<h2>MARCADOR FINAL</h2>
+
+<div class="score">
+
+🤝
+
+1 - 1
+
+🤝
+
+</div>
+
+<h2>EMPATE ❤️</h2>
+
+<br>
+
+<p>
+
+Different teams.
+
+<br>
+
+Same passion.
+
+<br>
+
+Same us.
+
+❤️
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const ball=document.getElementById("ball");
+const card=document.getElementById("card");
+
+ball.onclick=()=>{
+
+ball.style.display="none";
+card.style.display="block";
+
+}
+
+function yes(){
+
+card.style.display="none";
+
+document.getElementById("goal").style.display="block";
+
+setTimeout(()=>{
+
+document.getElementById("goal").style.display="none";
+
+document.getElementById("score").style.display="block";
+
+},2500);
+
+}
+
+function nope(){
+
+alert("Ok... entiendo 😔⚽\n\nTienes permiso de hacerme sufrir un poquito más.");
+
+}
+
+</script>
+
+</body>
+
+</html>
